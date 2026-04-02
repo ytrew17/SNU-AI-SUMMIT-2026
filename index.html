@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>서울대학교 AI Summit 2026 — 강연 노트</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=Noto+Sans+KR:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0e0f11;
+      --surface: #15171a;
+      --surface2: #1c1f23;
+      --border: #2a2d32;
+      --accent: #4a9eff;
+      --accent2: #e8b45a;
+      --text: #d4d8de;
+      --text-muted: #6b7280;
+      --text-strong: #f0f2f5;
+      --highlight: rgba(74, 158, 255, 0.12);
+      --mark: rgba(232, 180, 90, 0.18);
+    }
+
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 300;
+  line-height: 1.85;
+  font-size: 15px;
+}
+
+/* ── HEADER ── */
+header {
+  border-bottom: 1px solid var(--border);
+  padding: 3rem 0 2.5rem;
+  background: linear-gradient(180deg, #111318 0%, var(--bg) 100%);
+}
+
+.header-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.event-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 600;
+  color: var(--text-strong);
+  line-height: 1.3;
+  margin-bottom: 1.2rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.meta span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.meta-dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--border);
+  display: inline-block;
+}
+
+/* ── LAYOUT ── */
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 3rem 2rem 6rem;
+}
+
+/* ── TOC ── */
+.toc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem 1.8rem;
+  margin-bottom: 3.5rem;
+}
+
+.toc-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.toc ol {
+  list-style: none;
+  counter-reset: toc-counter;
+}
+
+.toc li {
+  counter-increment: toc-counter;
+  margin-bottom: 0.3rem;
+}
+
+.toc li::before {
+  content: counter(toc-counter, decimal-leading-zero) ". ";
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-right: 0.3rem;
+}
+
+.toc a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13.5px;
+  transition: color 0.2s;
+}
+
+.toc a:hover { color: var(--accent); }
+
+.toc .toc-sub {
+  padding-left: 1.5rem;
+  margin-top: 0.2rem;
+}
+
+.toc .toc-sub li::before {
+  content: "└ ";
+  color: var(--border);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+}
+
+.toc .toc-sub a {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* ── SECTION BLOCKS ── */
+.session-block {
+  margin-bottom: 3.5rem;
+}
+
+.session-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.session-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(74, 158, 255, 0.08);
+  border: 1px solid rgba(74, 158, 255, 0.2);
+  padding: 0.3rem 0.7rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.session-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.session-chair {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+h2 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text-strong);
+  margin-bottom: 0.3rem;
+}
+
+/* ── SPEAKER CARD ── */
+.speaker-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.8rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.speaker-card + .speaker-card {
+  margin-top: 1.5rem;
+}
+
+.speaker-name {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-strong);
+  margin-bottom: 0.2rem;
+}
+
+.speaker-title-line {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.speaker-lecture {
+  font-size: 13.5px;
+  color: var(--accent2);
+  font-style: italic;
+}
+
+.speaker-affil {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--surface2);
+  padding: 0.2rem 0.6rem;
+  border-radius: 3px;
+}
+
+/* ── SUBSECTION ── */
+.subsection {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.subsection-title {
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.7rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── LISTS ── */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+ul li {
+  position: relative;
+  padding-left: 1.2rem;
+  margin-bottom: 0.45rem;
+  font-size: 14px;
+  color: var(--text);
+}
+
+ul li::before {
+  content: "·";
+  position: absolute;
+  left: 0;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+ul li ul {
+  margin-top: 0.4rem;
+}
+
+ul li ul li {
+  font-size: 13.5px;
+  color: #8a919b;
+}
+
+ul li ul li::before {
+  content: "↳";
+  font-size: 11px;
+  color: var(--border);
+  top: 3px;
+}
+
+/* ── QUOTES ── */
+.quote {
+  border-left: 2px solid var(--accent);
+  margin: 1rem 0;
+  padding: 0.6rem 1rem;
+  background: var(--highlight);
+  border-radius: 0 6px 6px 0;
+  font-style: italic;
+  font-size: 14px;
+  color: #a8b8d0;
+}
+
+/* ── HIGHLIGHT / MARK ── */
+mark {
+  background: var(--mark);
+  color: var(--accent2);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-style: normal;
+}
+
+strong {
+  font-weight: 500;
+  color: var(--text-strong);
+}
+
+em { color: #9bb8d8; font-style: italic; }
+
+/* ── PANEL SECTION ── */
+.panel-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.8rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent2);
+  background: rgba(232, 180, 90, 0.08);
+  border: 1px solid rgba(232, 180, 90, 0.2);
+  padding: 0.3rem 0.7rem;
+  border-radius: 4px;
+}
+
+.panel-members {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ── Q BLOCK ── */
+.q-block {
+  margin: 1.5rem 0 0.8rem;
+}
+
+.q-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--accent2);
+  background: rgba(232, 180, 90, 0.07);
+  border: 1px solid rgba(232, 180, 90, 0.15);
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  margin-bottom: 0.7rem;
+}
+
+.q-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-strong);
+  margin-bottom: 0.8rem;
+}
+
+.q-note {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ── IDEA BOX ── */
+.idea-box {
+  background: rgba(74, 158, 255, 0.05);
+  border: 1px solid rgba(74, 158, 255, 0.15);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin: 1.2rem 0;
+  font-size: 13.5px;
+}
+
+.idea-box-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+/* ── DIVIDER ── */
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 3rem 0;
+}
+
+/* ── SPEAKER ASIDE QUOTE ── */
+.aside-quote {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  background: var(--surface2);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.aside-quote em { color: var(--text-muted); }
+
+.speaker-attr {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .session-header { flex-wrap: wrap; }
+  .session-chair { margin-left: 0; }
+  .speaker-card, .panel-block { padding: 1.2rem 1.3rem; }
+}
+
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="event-label">강연 노트 · 2026.04.02</div>
+    <h1>서울대학교 AI Summit 2026</h1>
+    <div class="meta">
+      <span>📅 2026. 4. 2.(목) 09:00–17:00</span>
+      <span class="meta-dot"></span>
+      <span>📍 글로벌공학교육센터(38동) 5층</span>
+      <span class="meta-dot"></span>
+      <span>주최: 서울대학교 / 주관: 정보화본부·AI연구원</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- TOC -->
+
+  <nav class="toc">
+    <div class="toc-title">목차</div>
+    <ol>
+      <li><a href="#session2">Session 2 — 연사 발표</a>
+        <ol class="toc-sub">
+          <li><a href="#cho-kyujin">조규진 | 피지컬 AI의 미래, 상상력의 생태계</a></li>
+          <li><a href="#cho-younghwan">조영환 | AI 시대 대학교육의 미래</a></li>
+        </ol>
+      </li>
+      <li><a href="#panel">패널 토의</a></li>
+      <li><a href="#session3">Session 3 — 연사 발표</a>
+        <ol class="toc-sub">
+          <li><a href="#baek-minkyung">백민경 | 단백질 AI</a></li>
+          <li><a href="#im-yong">임용 | AI와 노동의 미래</a></li>
+          <li><a href="#lee-hyunhoon">이현훈 | 헬스케어 AI</a></li>
+        </ol>
+      </li>
+    </ol>
+  </nav>
+
+  <!-- SESSION 2 -->
+
+  <section class="session-block" id="session2">
+    <div class="session-header">
+      <span class="session-tag">Session 2</span>
+      <span class="session-time">13:30 – 14:30</span>
+      <span class="session-chair">좌장: 곽노준 (AI연구원 연구부원장)</span>
+    </div>
+
+```
+<!-- 조규진 -->
+<div class="speaker-card" id="cho-kyujin">
+  <div class="speaker-name">조규진</div>
+  <div class="speaker-title-line">
+    <span class="speaker-lecture">피지컬 AI의 미래, 상상력의 생태계</span>
+    <span class="speaker-affil">로보틱스연구소장 / 소프트 로보틱스</span>
+  </div>
+
+  <ul>
+    <li>예전엔 해외 랩 방문 시 "어떤 로봇인지"를 봤다면, 요즘은 "그 연구소의 <strong>생태계</strong>"를 본다</li>
+    <li>한국 개개인의 역량은 탑급 → 생태계만 구성되면 완전히 달라질 것</li>
+    <li>피지컬 AI 시대가 와서 물을 만난 느낌</li>
+  </ul>
+
+  <div class="subsection">
+    <div class="subsection-title">휴머노이드 열풍</div>
+    <ul>
+      <li>전세계적으로 미국·중국 등 휴머노이드 열풍</li>
+      <li>CES에서 놀라운 기술적 진보를 목격했으나, 사실 아직 <strong>"벽돌폰 단계"</strong> — 완전한 시작</li>
+      <li>인간의 상상력은 휴머노이드보다 크다
+        <ul>
+          <li>ex) 세탁기는 사람 모양이 아니다 — 핵심은 옷과 옷의 마찰</li>
+        </ul>
+      </li>
+    </ul>
+    <div class="quote">"지금은 역사적으로 가장 로봇을 만들기 쉬운 환경의 변곡점"</div>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">주요 연구 사례</div>
+    <ul>
+      <li><strong>MOG Robot</strong> — 사람이 물건을 한 번에 여러 개 옮기는 것에서 착안</li>
+      <li><strong>웨어러블 로봇</strong> — 처음엔 로봇이 "떠먹여주는" 방식을 고려했으나, 사용자가 직접 손을 움직일 수 있도록 설계 변경</li>
+    </ul>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">안전한 로봇이 핵심</div>
+    <ul>
+      <li><mark>안전한 휴머노이드를 만들어야 집 안에 들일 수 있다</mark></li>
+      <li>혹은 휴머노이드 대신 더 안전한 형태의 소프트 로봇이 대안일 수도</li>
+    </ul>
+  </div>
+
+  <div class="subsection">
+    <div class="subsection-title">기타</div>
+    <ul>
+      <li>기업들이 이렇게 큰 시장이 있다는 것을 학생들에게 알려줘야 한다</li>
+      <li>세계적으로 유명한 <strong>SNU Robotics Institute</strong>가 되어야 한다</li>
+      <li>덴마크가 한국 조선업 쇠퇴 덕분(?)에 로봇도시를 건설</li>
+      <li>2027년 코엑스에서 <strong>세계로봇학회</strong> 개최 — 조규진 교수님이 회장 (일본을 제치고, 이전엔 박종우 교수님도 역임)
+        <ul><li>꼭 가자...</li></ul>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- 조영환 -->
+<div class="speaker-card" id="cho-younghwan">
+  <div class="speaker-name">조영환</div>
+  <div class="speaker-title-line">
+    <span class="speaker-lecture">AI 시대 대학교육의 미래: 교수와 학생의 인식과 발전 과제</span>
+    <span class="speaker-affil">학습과학연구소장 / 사범대학</span>
+  </div>
+
+  <ul>
+    <li>기계학습이 아닌 <strong>인간 학습</strong> 연구
+      <ul><li>학습과학 = 학습에 대한 이해와 개선을 위한 간학문적 연구 분야</li></ul>
+    </li>
+    <li>AI를 잘 활용하여 함께 연구하는 것도 학습과학의 과제</li>
+    <li>디지털 테크놀로지: 기존 "지식전달 매체" → 이제 <strong>학습 도구 또는 학습 파트너</strong>로 전환
+      <ul><li>학습활동의 근본적 변화</li></ul>
+    </li>
+    <li>생성형 AI를 이용한 부정행위가 대학에서 매우 뜨거운 감자 → 대학교육이 혁신을 해야 한다</li>
+    <li>핵심 질문: 인공지능 시대에 대학에서 어떤 인재를 양성해야 하는가? → <strong>AI Native 인재</strong></li>
+  </ul>
+</div>
+
+
+  </section>
+
+  <hr>
+
+  <!-- PANEL -->
+
+  <section class="session-block" id="panel">
+    <div class="session-header">
+      <span class="session-tag" style="color:var(--accent2);background:rgba(232,180,90,0.08);border-color:rgba(232,180,90,0.2);">패널 토의</span>
+      <span class="session-time">14:40 – 15:35</span>
+      <span class="session-chair">좌장: 조영환</span>
+    </div>
+
+```
+<div class="panel-block">
+  <div class="panel-header">
+    <span class="panel-tag">패널</span>
+    <span class="panel-members">이경무 · 이재욱 · 조규진 · 백민경 · 임용 · 이현훈</span>
+  </div>
+
+  <!-- Q1 -->
+  <div class="q-block">
+    <div class="q-label">Q</div>
+    <div class="q-title">AI 발전의 부작용과 대응 방향성은?</div>
+    <ul>
+      <li>AI를 잘 쓰는 사람이 안 쓰는 사람을 대체하게 될 것</li>
+      <li>올바른 방향으로 나아갈 때 질문이 점점 수렴 → 반대로 계속 이상한 방향으로 가면 잘못된 경우</li>
+      <li>요즘은 학생들과 토의 시 AI와 함께 함 — 문제 define할 때 원래는 우리끼리 했지만, 요즘은 AI에게 솔루션을 받고 거기서 다시 문제를 <strong>re-define</strong></li>
+      <li>정말 중요한 것은 문제를 정의하는 것 — 가치 있는 문제 = <strong>아직 발견되지 않은 중요한 문제</strong></li>
+    </ul>
+    <div class="quote">"Positive feedback 때문에 질문을 하나 하면 질문이 두 개가 더 생긴다 — 시간 가는 줄 모르겠다"</div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-block">
+    <div class="q-label">Q</div>
+    <div class="q-title">컴퓨터 비전의 AI 학습 결과 설명 가능 여부와 향후 지향점은?</div>
+    <p class="q-note">질문 제목만 기록, 답변 내용 미기록</p>
+  </div>
+
+  <!-- 좋은 질문 -->
+  <div class="subsection">
+    <div class="subsection-title">좋은 질문이 핵심 역량</div>
+    <ul>
+      <li>그런데 좋은 질문을 하려면 결국 <strong>아는 것이 많아야 한다</strong></li>
+      <li>창의성 = 선후 연관관계가 불명확한 것을 명확하게 하거나, 새로운 연결을 찾아내는 것 → 지식의 양과 비례</li>
+      <li>AI에게서 boost를 잘 받는 학생: <em>"아는 게 많고, 다양한 경험이 있고 (직접적이든 간접적이든), 호기심이 많은 학생들"</em></li>
+    </ul>
+    <div class="quote">"좋은 질문을 하는 것이 가장 중요한 능력"</div>
+  </div>
+
+  <!-- 교육 방향 -->
+  <div class="subsection">
+    <div class="subsection-title">교육의 방향 전환</div>
+    <ul>
+      <li>How를 위해 교육하는 시대는 끝 → 이제는 <strong>Why를 위해 고민하는 교육</strong> 필요</li>
+      <li>기술적 질문이 아닌, 인간 본연의 근본적 질문들이 남는다 → <strong>인문·철학 분야의 창의성</strong> 부상</li>
+      <li>사회적 합의가 필요한 문제들 존재 (기술적 문제가 아님)
+        <ul><li>입시와 관련된 문제가 큰 문제 중 하나</li></ul>
+      </li>
+      <li>이젠 대학 교육을 어떻게 해야 할지 정말 고민된다...</li>
+      <li><em>(실제 케이스를 보고 배우는 것이 AI와의 협업 역량을 키우는 방식 중 가장 좋아 보임)</em></li>
+    </ul>
+    <div class="quote">"수학 문제를 왜 풀어야 하냐? 답이 정해진 문제를 풀기 위해 brain training을 해 놓으면 나중에 답이 없는 문제를 해결할 때 뇌가 잘 하는 능력이 생긴다"<br><small style="opacity:0.6">(근데 걍 첨부터 답이 없는 문제들도 연습해보면 안 됨?)</small></div>
+  </div>
+
+  <!-- AI 격차 -->
+  <div class="subsection">
+    <div class="subsection-title">AI 격차와 비용 문제 — 조규진 교수님 발언</div>
+    <ul>
+      <li>AI와의 협업은 당연히 해야 하는 것 — 이것은 전제</li>
+      <li><em>"돈이 많은 학생은 Claude 토큰을 마음껏 쓰고, 아닌 학생들은 그 격차가 너무 커질 것"</em></li>
+      <li>고령자 돌봄 서비스가 매우 큰 시장 (평균 월급 500만원 수준) → 이걸 해결해주는 휴머노이드 시장</li>
+    </ul>
+    <div class="quote">"비용 문제가 진짜 문제다"<br><em style="font-size:13px">"생산성의 새로운 척도 = AI와의 대화를 얼마나 길게 지속할 수 있는지"</em></div>
+  </div>
+
+  <!-- 로봇 아키텍처 -->
+  <div class="subsection">
+    <div class="subsection-title">로봇 아키텍처</div>
+    <ul>
+      <li>굉장히 저지연 반응이 필요한 민첩한 시스템 → <strong>로컬</strong>하게 해결</li>
+      <li>장기적으로 활용하는 고지능적 추론 → <strong>서버</strong> 활용</li>
+    </ul>
+  </div>
+
+  <!-- RMP 아이디어 -->
+  <div class="idea-box">
+    <div class="idea-box-title">💡 아이디어 메모 (학부 졸업 프로젝트 연결)</div>
+    <strong>RMP</strong> — 말랑말랑한 것을 인식하면 저절로 조심스러워지는 반사 메커니즘 등<br>
+    박종우 교수님 (Frank C. Park) 연구 참고: 내 학부 졸업 프로젝트와 연결되는 아이디어 발전시키기
+  </div>
+
+  <!-- Q3 규제 -->
+  <div class="q-block">
+    <div class="q-label">Q</div>
+    <div class="q-title">헬스케어 AI 규제에 대한 실효적 대응 방안</div>
+    <ul>
+      <li>대한민국의 규제는 미국과 너무 다름 — 규제 혁신을 외쳐도 너무 부족, 엄청난 혁신이 시급</li>
+      <li>식칼 예시
+        <ul>
+          <li>미국: "이것 빼고 다 된다"</li>
+          <li>한국: "이것 빼고 다 안 된다"</li>
+        </ul>
+      </li>
+      <li>"One size fits all" 방식으로 정책을 해결하려 하니, 모든 경우가 다 제한되는 비효율적 구조
+        <ul><li><em>(공무원 마인드랑 일맥상통하는 듯)</em></li></ul>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 인재 유출 -->
+  <div class="subsection">
+    <div class="subsection-title">인재 유출 문제</div>
+    <ul>
+      <li>해외로 나가는 이유: 빅테크 인프라·자본 ≫ 한국 대학 교수직 → 야망이 클수록 해외로
+        <ul><li>본인도 미국에서 job offer가 있었고 고민이 많았으나, 코로나 때 한국이 편해서 남기로 결정</li></ul>
+      </li>
+      <li>미국 교수들은 본인이 창업한 기업 혹은 빅테크와 겸직이 활성화</li>
+      <li>한국은 이런 고급 인력들을 pulling해서 100%를 끌어내야 한다</li>
+      <li>한국은 그만큼의 연봉을 줄 기업이 없다 → <strong>글로벌 창업이 유일한 길</strong>
+        <ul>
+          <li>한두 개가 아니라 수많은 기업들이 등장해야 함</li>
+          <li>대기업들이 인수를 해줘야 함 — 해외 유니콘들 1~2조로 인수할 돈으로 100억씩 여러 한국 스타트업에 줘도 시장이 더 활성화됨</li>
+          <li>시리즈 B 수준에서 exit하는 문화가 생겨야 한국 시장 파이가 커짐</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 창업 생태계 -->
+  <div class="subsection">
+    <div class="subsection-title">창업 생태계</div>
+    <ul>
+      <li>OpenAI 연사 발언: <em>"학교가 가장 좋은 창업 생태계"</em></li>
+      <li>공대가 잘 될 수 있는 방향은 유일하다 → 어떻게 해서든 <strong>창업을 많이 해라</strong>
+        <ul>
+          <li>교수님들이 학생들 창업을 도와줘라, 선배들이 후배들을 도와주고</li>
+          <li>그러면 애들 의대 안 가고 다 공대 간다</li>
+          <li><em>"한 20년 일했더니 200억 벌었다"</em> — 진짜 공대 와야 한다</li>
+        </ul>
+      </li>
+      <li><strong>학생들이 전율을 느끼게 하는 것이 핵심</strong> — '사업을 하면서 전율을 느끼게 하는' 환경</li>
+      <li>학교·기업·정부 전부 유기적으로 — 서울대학교가 종합대학인 점을 활용해서</li>
+      <li>AI는 증기기관 등과 질적으로 다르다 — 변화의 속도가 너무나도 빠름, 사회적 안전망의 역할도 중요할 정도</li>
+    </ul>
+    <div class="quote">"학생들이 꼭 창업을 꿈꿨으면 좋겠습니다 — 50이 되더라도 언젠가는 할 거라고 생각해라"<br><span style="font-size:12px;opacity:0.7;font-style:normal">— 조규진</span></div>
+  </div>
+</div>
+```
+
+  </section>
+
+  <hr>
+
+  <!-- SESSION 3 -->
+
+  <section class="session-block" id="session3">
+    <div class="session-header">
+      <span class="session-tag">Session 3</span>
+      <span class="session-time">15:45 – 16:30</span>
+      <span class="session-chair">좌장: 박진호 (AI연구원 기획부원장)</span>
+    </div>
+
+
+<!-- 백민경 -->
+<div class="speaker-card" id="baek-minkyung">
+  <div class="speaker-name">백민경</div>
+  <div class="speaker-title-line">
+    <span class="speaker-lecture">Beyond the Natural Blueprint: Reprogramming Protein Interactions with AI</span>
+    <span class="speaker-affil">생명과학부 교수</span>
+  </div>
+
+  <ul>
+    <li>아미노산 서열 사이에 미오글로빈의 구조가 관련이 있다 <em>(도입부, 추가 내용 미기록)</em></li>
+    <li>딥러닝이 가장 잘하는 것: 방대한 데이터 속 숨겨진 패턴 찾기</li>
+    <li><strong>AlphaFold / RoseTTAFold</strong> — 단백질 구조 예측 혁명
+      <ul>
+        <li>CASP (단백질 구조 맞추기 대회): 신생 팀 Google DeepMind가 2018년에 바로 석권</li>
+        <li>이를 계기로 교수님이 Baker Lab으로 가 박사 과정 중 딥러닝을 공부하기 시작</li>
+      </ul>
+    </li>
+    <li>단백질 구조 예측 ↔ 단백질 설계 — <strong>두 문제는 역함수 관계</strong>
+      <ul>
+        <li>구조 예측: 서열 → 구조</li>
+        <li>단백질 설계: 원하는 기능 → 구조</li>
+        <li>AI가 구조 예측 문제를 풀었으니, 단백질 설계도 가능해진 것</li>
+      </ul>
+    </li>
+    <li>다음 주 David Baker 교수님 서울대 방문 예정!</li>
+  </ul>
+
+  <div class="aside-quote">
+    <em>"자연대는 공대가 돈 많이 벌어와서 투자해주길 바랄 뿐"</em>
+    <div class="speaker-attr">— 백민경</div>
+  </div>
+  <div class="aside-quote">
+    <em>"저런 분들이 원래 저러다가 갑자기 창업해서 돈 개많이 번다"</em>
+    <div class="speaker-attr">— 조규진</div>
+  </div>
+</div>
+
+<!-- 임용 -->
+<div class="speaker-card" id="im-yong">
+  <div class="speaker-name">임용</div>
+  <div class="speaker-title-line">
+    <span class="speaker-lecture">AI와 노동의 미래: 뉴딜의 요청</span>
+    <span class="speaker-affil">법학전문대학원 교수</span>
+  </div>
+
+  <ul>
+    <li>예상: 기성세대가 위기 → 실제: <strong>"꼰대들의 역습"</strong> — AI로 무장한 기성세대가 너무 강력
+      <ul><li>신입의 필요성이 줄어듦</li></ul>
+    </li>
+    <li>Reskilling이 문제라고 생각했으나, 진짜 문제는 <strong>upskilling 기회 자체의 박탈</strong>
+      <ul><li>ex) CPA 합격 후 수습 기회가 없어 시위 중인 회계사들</li></ul>
+    </li>
+    <li>제도 = 사회적 합의의 반영 → 합의가 바뀌면 제도도 바뀌어야</li>
+    <li>정부·학교·기업·노동자 모두가 협력해야 함
+      <ul><li>그러나 학생들(진짜 미래의 노동자)은 목소리를 단합해서 내지 못함 → 학교에서 해줘야</li></ul>
+    </li>
+    <li>AI 전환 속도가 너무 빨라 사회적 합의가 따라가기 어려움
+      <ul>
+        <li>1964년 3분 폭력 사건 발생 → 16년이 걸려서 제도가 생김</li>
+        <li>숙의 없는 합의는 지속가능성 없이 붕괴됨</li>
+      </ul>
+    </li>
+    <li>가장 upskilling과 밀접한 기관 = <strong>학교</strong> → 학교가 먼저 해결해야</li>
+  </ul>
+  <div class="quote">"급하게 만들 게 아니라, 일단 사회적 합의를 위한 논의를 시작하자"</div>
+</div>
+
+<!-- 이현훈 -->
+<div class="speaker-card" id="lee-hyunhoon">
+  <div class="speaker-name">이현훈</div>
+  <div class="speaker-title-line">
+    <span class="speaker-lecture">헬스케어 인공지능의 미래</span>
+    <span class="speaker-affil">의과대학 / 의료 AI 연구원</span>
+  </div>
+
+  <ul>
+    <li>AI 발전을 이끌어온 것은 <strong>Open Data</strong> (ex. ImageNet)</li>
+    <li>의료 데이터는 개인정보·인프라·표준화 문제로 접근성이 제한됨</li>
+    <li><strong>KHDP</strong> (khdp.com) — 2.5 PB 규모의 의료 데이터 제공</li>
+    <li><strong>KMed.AI</strong> — ChatGPT·Gemini보다 의료 분야에서 우수</li>
+    <li><strong>khdp.ai</strong> — 의대생들이 직접 자신의 AI agent를 만들 수 있는 playground 제공</li>
+  </ul>
+</div>
+
+
+  </section>
+
+</div>
+
+<footer>
+  서울대학교 AI Summit 2026 · 강연 노트 · 2026.04.02
+</footer>
+
+</body>
+</html>
